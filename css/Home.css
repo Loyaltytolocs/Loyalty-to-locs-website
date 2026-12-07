@@ -75,3 +75,15 @@ body {
   color: #3a1b01;
   border-color: #050101;
 }
+
+/* Phone fix (Dec 6, 2026): keep the original design, colors and menu.
+   Only stops the fixed navbar covering headings, stops page text showing
+through the open menu, and stops the video section leaving a big empty
+brown gap on small screens. */
+@media (max-width: 767px) {
+  body { padding-top: 70px; }
+  .navbar { opacity: 1; }
+  #my-Video { height: auto; min-height: 0; padding: 2rem 0; }
+  #home-section .dark-overlay { min-height: 0; }
+}
+
