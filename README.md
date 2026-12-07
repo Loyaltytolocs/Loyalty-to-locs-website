@@ -3,7 +3,7 @@
 A website with a working shopping cart for **Loyalty To Locs**, Ranae Michelle
 Gaffin's hair business: natural hair products (growth oil, loc gel/cream, oil
 spray, pure silk night accessories) for sale, plus stylist booking through a
-Picktime link. Checkout and payment are not implemented.
+Picktime link. Checkout is a front-end demo (see below); real payment is not implemented.
 
 This is a **staging copy**, organised out of the original mixed repository
 `Loyaltytolocs/LoyaltyToLocs` (public, "Ecommerce site"), where the website
@@ -13,7 +13,7 @@ every file.
 
 > **Status: front-end prototype.** The pages, product listings, cart, and
 > client-side validation work in the browser. There is no server, no
-> database, no checkout, and no deployment in this repository.
+> database, no real payment, and no deployment in this repository.
 
 ## What it is
 
@@ -115,9 +115,16 @@ running locally and will not resolve from this repository alone.
 
 ## Known limitations
 
-- **Checkout is not implemented.** The Checkout button
-  (`#checkout-btn` in `Shopping Cart.html`) has no handler — clicking it
-  does nothing. No payment, order confirmation, or saved order exists.
+- **Checkout is a demo, not a real payment flow.** The Checkout button
+  (`#checkout-btn` in `Shopping Cart.html`) opens an order summary
+  (built December 6, 2026): it lists each item with quantity and line
+  total, asks for a name and email, and placing the order shows a
+  confirmation screen with a generated order number (for example
+  `LTL-20261206-1234`). No payment is taken, nothing is emailed, and no
+  order is saved anywhere — it is front-end only, so the site works
+  without any payment provider. A real payment step (for example Stripe
+  Checkout) can replace the place-order step later without rebuilding
+  the cart: the summary and confirmation stay the same.
 - **Cart is in-memory only.** It lives in a JavaScript object; refreshing
   the page loses it. No `localStorage`, `fetch()`, or server save.
 - **No remove-from-cart.** There is no button or function to remove an item
@@ -204,15 +211,21 @@ commits.
 - **Still untested:** the pages were not exercised in a real browser
   (no live-browser run was available to this worker); CDN assets were
   not loaded; the Picktime/Google Maps links were not clicked;
-  checkout is still unimplemented, so there is nothing to test there.
+  the demo checkout was tested with a headless Node fake-DOM harness:
+  18 checks, 18 passed (cart totals, order summary, bad-email block,
+  confirmation screen and order-number format, new-order reset, and
+  empty-cart checkout alert).
 
 ## Working vs planned improvements
 
 **Working now:** product/service listings, working add-to-cart and
-totals, cart display, RegEx form validation (after the fixes above),
-static pages served locally.
+totals, cart display, demo checkout (order summary + confirmation, no
+payment), RegEx form validation (after the fixes above), static pages
+served locally.
 
-**Planned / not yet done:** a checkout handler and any payment flow;
+**Planned / not yet done:** a real payment flow (Stripe Checkout or
+Payment Links — the demo checkout is built so the payment step can be
+swapped in later);
 cart persistence (`localStorage` first, then a real backend); real
 account storage and server-side auth (replacing the static-HTML
 form POSTs); a booking page to replace the empty `Booking.html`

@@ -103,6 +103,43 @@
     </div>
 </section>
 
+<!-- Demo checkout (built December 6, 2026). Front-end only: no server,
+     no payment provider, nothing saved. The order summary is built from
+     the in-memory cart, and placing the order shows a confirmation screen
+     with a generated order number. No payment is taken. -->
+<section id="checkout-section" class="py-5" style="display: none;">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-6">
+                <h3>Order summary</h3>
+                <ul id="order-summary"></ul>
+                <p id="order-total"></p>
+                <label for="checkout-name">Name</label>
+                <input type="text" id="checkout-name" placeholder="Your name">
+                <label for="checkout-email">Email</label>
+                <input type="email" id="checkout-email" placeholder="you@example.com">
+                <button id="place-order-btn">Place order</button>
+                <button id="back-to-cart-btn">Back to cart</button>
+                <p>Demo checkout: no payment is taken and no order is saved anywhere. To take real payments later, a payment provider (for example Stripe) can be connected.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="confirmation-section" class="py-5" style="display: none;">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-6">
+                <h3 id="confirmation-heading">Thank you!</h3>
+                <p id="confirmation-message"></p>
+                <ul id="confirmation-summary"></ul>
+                <p id="confirmation-total"></p>
+                <button id="new-order-btn">Start a new order</button>
+            </div>
+        </div>
+    </div>
+</section>
+
 <script>
     // Cart object to store the products and quantities
     var cart = {};
@@ -203,6 +240,72 @@
         totalItem.innerText = "Total: $" + total.toFixed(2);
         cartList.appendChild(totalItem);
     }
+
+    // Demo checkout (December 6, 2026): front-end only. No server call,
+    // no payment provider, nothing saved. The summary is built from the
+    // in-memory cart; placing the order shows a confirmation screen.
+    var checkoutBtn = document.getElementById("checkout-btn");
+    checkoutBtn.addEventListener("click", function() {
+        if (Object.keys(cart).length === 0) {
+            alert("Your cart is empty. Add a product first.");
+            return;
+        }
+        var summary = document.getElementById("order-summary");
+        summary.innerHTML = "";
+        for (var productId in cart) {
+            if (cart.hasOwnProperty(productId) && products[productId]) {
+                var item = document.createElement("li");
+                item.innerText = products[productId].name + " x " + cart[productId] + " - $" + (products[productId].price * cart[productId]).toFixed(2);
+                summary.appendChild(item);
+            }
+        }
+        document.getElementById("order-total").innerText = "Total: $" + calculateTotal().toFixed(2);
+        document.getElementById("cart-section").style.display = "none";
+        document.getElementById("checkout-section").style.display = "block";
+    });
+
+    document.getElementById("back-to-cart-btn").addEventListener("click", function() {
+        document.getElementById("checkout-section").style.display = "none";
+        document.getElementById("cart-section").style.display = "block";
+    });
+
+    document.getElementById("place-order-btn").addEventListener("click", function() {
+        var name = document.getElementById("checkout-name").value.trim();
+        var email = document.getElementById("checkout-email").value.trim();
+        if (!name) {
+            alert("Please enter your name.");
+            return;
+        }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+            alert("Please enter a valid email address.");
+            return;
+        }
+        var now = new Date();
+        var orderNumber = "LTL-" + now.getFullYear() + ("0" + (now.getMonth() + 1)).slice(-2) + ("0" + now.getDate()).slice(-2) + "-" + Math.floor(1000 + Math.random() * 9000);
+        document.getElementById("confirmation-heading").innerText = "Thank you, " + name + "!";
+        document.getElementById("confirmation-message").innerText = "Your order " + orderNumber + " is confirmed. A confirmation was not emailed and no payment was taken: this is a demo checkout, and no order was saved anywhere.";
+        var confSummary = document.getElementById("confirmation-summary");
+        confSummary.innerHTML = "";
+        for (var productId in cart) {
+            if (cart.hasOwnProperty(productId) && products[productId]) {
+                var item = document.createElement("li");
+                item.innerText = products[productId].name + " x " + cart[productId] + " - $" + (products[productId].price * cart[productId]).toFixed(2);
+                confSummary.appendChild(item);
+            }
+        }
+        document.getElementById("confirmation-total").innerText = "Total: $" + calculateTotal().toFixed(2);
+        document.getElementById("checkout-section").style.display = "none";
+        document.getElementById("confirmation-section").style.display = "block";
+    });
+
+    document.getElementById("new-order-btn").addEventListener("click", function() {
+        cart = {};
+        updateCartDisplay();
+        document.getElementById("checkout-name").value = "";
+        document.getElementById("checkout-email").value = "";
+        document.getElementById("confirmation-section").style.display = "none";
+        document.getElementById("cart-section").style.display = "block";
+    });
 
 
 </script>
