@@ -1,0 +1,40 @@
+# IntelliJ IDEA
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+
+# Java (kept for completeness; this project is static HTML/CSS/JS)
+*.class
+*.jar
+*.war
+*.ear
+target/
+
+# Node (none in this project at present)
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# OS files
+.DS_Store
+.DS_Store?
+._*
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Editor / tool files
+*.swp
+*.swo
+*~
+.vscode/
+
+# Local secrets / overrides — never commit real credentials
+# (placeholder config files stay committed; these local files do not)
+.env
+.env.local
+local.properties
+application-local.properties
